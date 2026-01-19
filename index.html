@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Tab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/weather-icons/2.0.12/css/weather-icons.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Settings toggle -->
+      <button class="settings-toggle" id="settingsToggle" aria-label="Settings">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- Main content -->
+      <main class="main-content">
+        <!-- Clock -->
+        <div class="clock-container">
+          <div class="time">
+            <span class="hours" id="hours">07</span>
+            <span class="time-separator">:</span>
+            <span class="minutes" id="minutes">38</span>
+            <span class="period" id="period">AM</span>
+          </div>
+          <div class="date" id="date">Monday, January 19</div>
+        </div>
+
+        <!-- Weather -->
+        <div class="weather-container" id="weatherContainer">
+          <div class="weather-loading" id="weatherLoading">
+            Loading weather...
+          </div>
+          <div class="weather-forecast" id="weatherForecast"></div>
+        </div>
+      </main>
+
+      <!-- Settings panel -->
+      <div class="settings-panel" id="settingsPanel">
+        <h3>Settings</h3>
+
+        <div class="setting-group">
+          <label for="location">Location</label>
+          <input
+            type="text"
+            id="location"
+            placeholder="City name (e.g., San Francisco)"
+          />
+          <button class="btn-detect" id="detectLocation">
+            Use my location
+          </button>
+        </div>
+        <div class="setting-group">
+          <label>Temperature Unit</label>
+          <div class="radio-group">
+            <label
+              ><input type="radio" name="unit" value="imperial" checked />
+              °F</label
+            >
+            <label><input type="radio" name="unit" value="metric" /> °C</label>
+          </div>
+        </div>
+        <button class="btn-save" id="saveSettings">Save Settings</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
